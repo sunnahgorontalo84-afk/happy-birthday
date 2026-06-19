@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Nurul 💙</title>
+  
+  <!-- Tabler Icons and Fonts for elegant typography -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Integration for responsive layout components -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    
+    body { 
+      min-height: 100vh; 
+      font-family: 'Inter', sans-serif; 
+      background: radial-gradient(circle at center, #0a1128 0%, #020617 100%); 
+      color: #fff; 
+      position: relative; 
+      overflow-x: hidden; 
+    }
+
+    /* Cosmic Space Background and Nebulae styling */
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.2s ease-out;
+    }
+    .nebula-purple {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+      top: -10%;
+      left: -10%;
+      animation: floatNebula 25s infinite alternate;
+    }
+    .nebula-blue {
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, #1d4ed8 0%, transparent 70%);
+      bottom: -15%;
+      right: -10%;
+      animation: floatNebula 30s infinite alternate-reverse;
+    }
+    
+    @keyframes floatNebula {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.15); }
+    }
+
+    /* Twinkling Star Field */
+    .stars-layer { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      pointer-events: none; 
+      z-index: 2; 
+      overflow: hidden; 
+      transition: transform 0.1s ease-out;
+    }
+    .star { 
+      position: absolute; 
+      background: #fff; 
+      border-radius: 50%; 
+      animation: twinkle 3s infinite alternate; 
+    }
+
+    @keyframes twinkle { 
+      0% { opacity: 0.15; transform: scale(0.8); } 
+      50% { opacity: 0.85; }
+      100% { opacity: 1; transform: scale(1.25); } 
+    }
+    @keyframes gentleFadeIn { 
+      from { opacity: 0; transform: translateY(18px); } 
+      to { opacity: 1; transform: translateY(0); } 
+    }
+    @keyframes float { 
+      0%, 100% { transform: translateY(0); } 
+      50% { transform: translateY(-12px); } 
+    }
+    @keyframes shake { 
+      0%, 100% { transform: translateX(0); } 
+      25% { transform: translateX(-6px); } 
+      75% { transform: translateX(6px); } 
+    }
+    @keyframes pulseGlow { 
+      0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); } 
+      50% { box-shadow: 0 0 45px rgba(59, 130, 246, 0.8), 0 0 70px rgba(147, 197, 253, 0.3); } 
+    }
+    @keyframes particleRise { 
+      0% { opacity: 1; transform: translateY(0) scale(1); } 
+      100% { opacity: 0; transform: translateY(-120px) scale(0.3); } 
+    }
+
+    .page { 
+      display: none; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center; 
+      min-height: 100vh; 
+      padding: 2rem 1.5rem; 
+      position: relative; 
+      z-index: 10; 
+    }
+    .page.active { 
+      display: flex; 
+      animation: gentleFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ── PAGE 0: INTRO STYLE ── */
+    .intro-wrap { text-align: center; max-width: 450px; width: 100%; }
+    .intro-envelope { font-size: 5.5rem; animation: float 4s ease-in-out infinite; margin-bottom: 2rem; display: block; }
+    .intro-greeting { font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: #93c5fd; margin-bottom: 0.8rem; }
+    .intro-name { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 8vw, 3rem); font-weight: 600; line-height: 1.25; margin-bottom: 1.2rem; background: linear-gradient(135deg, #fff 40%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .intro-tagline { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 3.5rem; }
+    .intro-tagline em { color: #93c5fd; font-style: italic; }
+    .start-btn { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 1.1rem 2.8rem; background: #2563eb; border: none; border-radius: 999px; color: #fff; font-size: 1.05rem; font-weight: 500; cursor: pointer; font-family: 'Inter', sans-serif; animation: pulseGlow 2.5s ease-in-out infinite; transition: transform 0.2s, background-color 0.2s; }
+    .start-btn:hover { background: #3b82f6; transform: scale(1.05); }
+    .start-btn:active { transform: scale(0.97); }
+    .particle { position: fixed; pointer-events: none; font-size: 1.4rem; z-index: 99; animation: particleRise 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; }
+
+    /* ── PAGE 1: ACCESS CARD STYLE ── */
+    .access-card { background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 28px; padding: 3rem 2rem; max-width: 400px; width: 100%; text-align: center; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); }
+    .lock-icon { font-size: 3rem; margin-bottom: 1.5rem; animation: float 3.5s ease-in-out infinite; }
+    .access-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .access-hint { font-size: 0.85rem; color: #93c5fd; margin-bottom: 2rem; }
+    .code-inputs { display: flex; gap: 12px; justify-content: center; margin-bottom: 1.8rem; }
+    .code-input { width: 44px; height: 56px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 14px; color: #fff; font-size: 1.5rem; font-weight: 600; text-align: center; outline: none; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+    .code-input:focus { border-color: #3b82f6; background: rgba(59,130,246,0.15); box-shadow: 0 0 15px rgba(59,130,246,0.4); }
+    .code-input.error { border-color: #ef4444; animation: shake 0.4s ease; background: rgba(239, 68, 68, 0.1); }
+    .code-input.success { border-color: #22c55e; background: rgba(34,197,94,0.15); }
+    .error-msg { color: #f87171; font-size: 0.85rem; min-height: 1.5rem; }
+
+    /* ── PAGE 2: LOVE TEST STYLE ── */
+    .love-card { background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 28px; padding: 3rem 2rem; max-width: 400px; width: 100%; text-align: center; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); }
+    .love-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .love-subtitle { font-size: 0.85rem; color: #93c5fd; margin-bottom: 2.5rem; line-height: 1.6; }
+    .heart-btn-wrap { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: 1.5rem; }
+    .heart-btn { width: 130px; height: 130px; background: rgba(59,130,246,0.1); border: 2px solid rgba(96,165,250,0.3); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.1s, background-color 0.15s; }
+    .heart-btn.pressing { transform: scale(0.92); background: rgba(59,130,246,0.25); border-color: #3b82f6; }
+    .pct-display { font-size: 2.8rem; font-weight: 700; color: #fff; margin: 1.2rem 0 0.4rem; min-height: 3.5rem; font-family: 'Playfair Display', serif; }
+    .pct-msg { font-size: 0.9rem; color: #93c5fd; min-height: 1.6rem; font-style: italic; margin-bottom: 2rem; }
+
+    /* ── PAGE 3: MAIN LANDING STYLE ── */
+    #page-main { padding: 0; justify-content: flex-start; align-items: stretch; }
+    .section { padding: 5rem 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 10; }
+    .section-alt { background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border-top: 1px solid rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(59,130,246,0.15); border: 1px solid rgba(96,165,250,0.3); border-radius: 999px; padding: 8px 20px; font-size: 0.8rem; color: #93c5fd; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem; }
+    .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.3rem, 9vw, 3.8rem); font-weight: 600; line-height: 1.15; margin-bottom: 0.5rem; background: linear-gradient(135deg, #fff 30%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: #93c5fd; margin-bottom: 2.5rem; }
+    .hero-divider { width: 70px; height: 2px; background: linear-gradient(90deg, transparent, #3b82f6, transparent); margin: 0 auto 2.5rem; }
+    .hero-msg { max-width: 540px; font-size: 1.02rem; line-height: 1.95; color: rgba(255,255,255,0.8); margin-bottom: 3.5rem; }
+    .hero-msg em { color: #93c5fd; font-style: italic; }
+    .cards-row { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; max-width: 580px; width: 100%; }
+    .info-card { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 1.5rem; flex: 1; min-width: 145px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .info-card .ic-num { font-size: 1.8rem; font-weight: 600; color: #60a5fa; font-family: 'Playfair Display', serif; }
+    .info-card .ic-lbl { font-size: 0.75rem; color: #64748b; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.6rem; color: #fff; }
+    .section-sub { font-size: 0.88rem; color: #64748b; margin-bottom: 3rem; }
+    .quote-block { max-width: 520px; background: rgba(59,130,246,0.08); border-left: 3px solid #3b82f6; border-radius: 0 16px 16px 0; padding: 1.5rem 2rem; text-align: left; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2); }
+    .quote-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.9); }
+    .quote-author { font-size: 0.8rem; color: #60a5fa; margin-top: 0.8rem; letter-spacing: 0.02em; }
+    .wishes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; max-width: 600px; width: 100%; }
+    .wish-item { background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; text-align: left; }
+    .wish-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 1px; }
+    .wish-text { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.65; }
+    .wish-title { font-weight: 600; color: #fff; font-size: 0.95rem; margin-bottom: 4px; }
+    
+    /* ── TIMELINE ── */
+    .timeline { max-width: 500px; width: 100%; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: rgba(59,130,246,0.25); }
+    .tl-item { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem; position: relative; }
+    .tl-dot { width: 42px; height: 42px; background: rgba(15, 23, 42, 0.8); border: 2px solid #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 2; box-shadow: 0 0 15px rgba(59,130,246,0.3); }
+    .tl-content { background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1rem 1.3rem; flex: 1; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .tl-date { font-size: 0.75rem; color: #60a5fa; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+    .tl-text { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.6; }
+    .promise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; max-width: 600px; width: 100%; }
+    .promise-item { background: rgba(59,130,246,0.05); border: 1px solid rgba(59,130,246,0.2); border-radius: 18px; padding: 1.5rem; text-align: center; transition: background-color 0.3s; }
+    .promise-item:hover { background: rgba(59,130,246,0.1); }
+    .promise-num { font-size: 2.2rem; color: #3b82f6; margin-bottom: 0.5rem; }
+    .promise-text { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+    
+    /* ── FINAL SECTION ── */
+    .final-section { padding: 6rem 2rem 8rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .final-heart { font-size: 4.5rem; animation: float 3s ease-in-out infinite; margin-bottom: 1.8rem; color: #2563eb; filter: drop-shadow(0 0 15px rgba(37,99,235,0.5)); }
+    .final-title { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1.2rem; background: linear-gradient(135deg, #fff 30%, #93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .final-msg { max-width: 480px; font-size: 0.98rem; line-height: 1.95; color: rgba(255,255,255,0.75); margin-bottom: 2.5rem; }
+    .final-sig { font-family: 'Playfair Display', serif; font-style: italic; color: #60a5fa; font-size: 1.2rem; letter-spacing: 0.05em; }
+    .footer-line { margin-top: 4rem; font-size: 0.8rem; color: #475569; }
+    .footer-line span { color: #3b82f6; }
+
+    /* ── BOTTOM DOCKED MINIMAL MUSIC PLAYER ── */
+    .music-bar-fixed {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.25);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none; /* Diluncurkan secara dinamis */
+      align-items: center;
+      max-width: calc(100vw - 3rem);
+      overflow: hidden;
+      padding: 0.5rem 1rem;
+    }
+    .music-bar-fixed.active {
+      display: flex;
+    }
+    .music-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .music-icon-spin {
+      animation: spin 3s linear infinite;
+      color: #60a5fa;
+      font-size: 1.1rem;
+    }
+    .music-icon-spin.paused {
+      animation-play-state: paused;
+      color: #94a3b8;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Mobile styles for Music Player positioning */
+    @media (max-width: 640px) {
+      .music-bar-fixed {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 1.5rem;
+        width: 85%;
+        max-width: 320px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Layer -->
+  <div class="stars-layer" id="starsLayer"></div>
+  <div class="nebula nebula-purple" id="neb1"></div>
+  <div class="nebula nebula-blue" id="neb2"></div>
+
+  <!-- NATIVE AUDIO ELEMENT (Looping) -->
+  <!-- 
+    PETUNJUK PENTING:
+    Ganti tautan di dalam 'src' di bawah ini jika Anda mempunyai link direct .mp3 kustom 
+    dari Arash Buana - I've always loved you (misalnya diunggah di Discord / Dropbox / Google Drive Direct Link)
+  -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- PAGE 0: INTRO SCREEN -->
+  <div class="page active" id="page-intro">
+    <div class="intro-wrap">
+      <span class="intro-envelope"><i class="ti ti-mail-heart" style="color:#60a5fa;"></i></span>
+      <div class="intro-greeting">Ada pesan spesial untukmu</div>
+      <div class="intro-name">Nurul Mutmainnah AR.</div>
+      <div class="intro-tagline">Seseorang menyiapkan sesuatu yang istimewa<br>khusus untuk hari yang <em>paling berarti</em> ini.</div>
+      <button class="start-btn" onclick="handleStart(event)">
+        <i class="ti ti-sparkles"></i> Buka Pesannya
+      </button>
+      <div class="mt-10" style="color:rgba(255,255,255,0.3)">✦ &nbsp; Dibuat dengan sepenuh hati &nbsp; ✦</div>
+    </div>
+  </div>
+
+  <!-- PAGE 1: ACCESS CODE SCREEN -->
+  <div class="page" id="page-access">
+    <div class="access-card">
+      <div class="lock-icon"><i class="ti ti-lock" style="color:#60a5fa;font-size:3rem;"></i></div>
+      <div class="access-title">Masukkan Kode Akses</div>
+      <div class="access-hint">Petunjuk: tanggal spesial kita bersama 🗓<br><span class="text-xs text-slate-500">(Format: DDMMYY)</span></div>
+      <div class="code-inputs" id="codeInputs">
+        <input class="code-input" maxlength="1" type="text" inputmode="numeric">
+        <input class="code-input" maxlength="1" type="text" inputmode="numeric">
+        <input class="code-input" maxlength="1" type="text" inputmode="numeric">
+        <input class="code-input" maxlength="1" type="text" inputmode="numeric">
+        <input class="code-input" maxlength="1" type="text" inputmode="numeric">
+        <input class="code-input" maxlength="1" type="text" inputmode="numeric">
+      </div>
+      <div class="error-msg" id="errMsg"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: LOVE TEST SCREEN -->
+  <div class="page" id="page-love">
+    <div class="love-card">
+      <div class="love-title">Seberapa Sayang Kamu?</div>
+      <div class="love-subtitle">Tekan dan tahan tombol di bawah ini<br>Semakin lama, semakin terbukti rasa sayangmu 💙</div>
+      <div class="heart-btn-wrap">
+        <svg width="150" height="150" style="position:absolute;top:-10px;left:50%;margin-left:-75px;pointer-events:none;">
+          <circle id="ringCircle" cx="75" cy="75" r="68" fill="none" stroke="#3b82f6" stroke-width="4"
+            stroke-dasharray="427.3" stroke-dashoffset="427.3"
+            transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 0.1s linear;"/>
+        </svg>
+        <button class="heart-btn" id="heartBtn">
+          <i class="ti ti-heart" style="color:#60a5fa;font-size:3rem;"></i>
+        </button>
+      </div>
+      <div class="pct-display" id="pctDisplay">0%</div>
+      <div class="pct-msg" id="pctMsg">Mulai tekan untuk mengukur ❤</div>
+      <button class="next-btn hidden w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-medium transition duration-300 shadow-lg shadow-blue-600/30" id="nextBtn" onclick="goToMain()">
+        Lanjut ke Surat Cinta &nbsp;<i class="ti ti-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: MAIN LANDING SCREEN -->
+  <div class="page" id="page-main">
+    
+    <!-- Hero Header section -->
+    <div class="section" style="padding-top:6rem; padding-bottom:3rem;">
+      <div class="hero-badge"><i class="ti ti-sparkles"></i>&nbsp; Selamat Ulang Tahun</div>
+      <div class="hero-name">Nurul Mutmainnah AR.</div>
+      <div class="hero-sub">— dengan sepenuh hati —</div>
+      <div class="hero-divider"></div>
+      <p class="hero-msg">Di hari yang istimewa ini, aku ingin kamu tahu bahwa setiap hari bersamamu adalah hadiah yang tidak pernah aku minta, tapi selalu aku syukuri. Kamu adalah <em>rumah</em> yang membuatku selalu ingin pulang.</p>
+      
+      <!-- Statistics counter -->
+      <div class="cards-row">
+        <div class="info-card">
+          <div class="ic-num" id="daysTogether">—</div>
+          <div class="ic-lbl">hari bersama</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-num" id="monthsTogether">—</div>
+          <div class="ic-lbl">bulan perjalanan</div>
+        </div>
+        <div class="info-card">
+          <div class="ic-num">∞</div>
+          <div class="ic-lbl">rasa sayang</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Heart Quote Section -->
+    <div class="section section-alt">
+      <div class="section-title">Satu Kalimat Untukmu</div>
+      <div class="section-sub">yang selalu aku pegang</div>
+      <div class="quote-block">
+        <div class="quote-text">"Untuk kamu, terima kasih sudah hadir dan menjadi bagian terindah dalam hidupku."</div>
+        <div class="quote-author">— Dari yang selalu mencintaimu</div>
+      </div>
+    </div>
+
+    <!-- Wishes / Hope Cards Section -->
+    <div class="section">
+      <div class="section-title">Doa & Harapan Untukmu</div>
+      <div class="section-sub">di hari ulang tahunmu yang spesial ini</div>
+      <div class="wishes-grid">
+        <div class="wish-item">
+          <div class="wish-icon"><i class="ti ti-heart" style="color:#60a5fa;"></i></div>
+          <div>
+            <div class="wish-title">Kebahagiaan</div>
+            <div class="wish-text">Semoga hidupmu selalu dipenuhi senyuman tulus dan momen-momen indah yang tak terlupakan.</div>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-icon"><i class="ti ti-star" style="color:#fbbf24;"></i></div>
+          <div>
+            <div class="wish-title">Mimpi & Cita-Cita</div>
+            <div class="wish-text">Semoga semua yang kamu, aku, dan kita impikan dapat terwujud pada waktu yang terbaik dan telah ditentukan.</div>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-icon"><i class="ti ti-shield" style="color:#34d399;"></i></div>
+          <div>
+            <div class="wish-title">Kesehatan</div>
+            <div class="wish-text">Semoga Allah selalu menjaga kesehatanmu dan melindungimu di setiap langkah.</div>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-icon"><i class="ti ti-infinity" style="color:#a78bfa;"></i></div>
+          <div>
+            <div class="wish-title">Cinta Kita</div>
+            <div class="wish-text">Semoga kita terus tumbuh bersama, saling menguatkan dan melengkapi tanpa henti.</div>
+          </div>
+        </div>
+        <div class="wish-item">
+          <div class="wish-icon"><i class="ti ti-sun" style="color:#facc15;"></i></div>
+          <div>
+            <div class="wish-title">Masa Depan Cerah</div>
+            <div class="wish-text">Semoga setiap hari yang akan datang lebih indah daripada hari sebelumnya, dan semoga segala hal yang membuat kita bisa bersama, menua bersama, serta hidup dalam satu rumah dapat segera terwujud.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Journey Timeline Section -->
+    <div class="section section-alt">
+      <div class="section-title">Perjalanan Kita</div>
+      <div class="section-sub">momen-momen yang selalu aku kenang</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"><i class="ti ti-heart" style="color:#60a5fa;font-size:1rem;"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">24 April 2023</div>
+            <div class="tl-text">Hari di mana kita resmi memulai perjalanan ini bersama. Hari yang tidak akan pernah aku lupakan.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><i class="ti ti-star" style="color:#fbbf24;font-size:1rem;"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">Setiap Hari</div>
+            <div class="tl-text">Setiap pesan pagi, tawa kecil, dan momen sederhana yang kita lewati — semuanya istimewa.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><i class="ti ti-gift" style="color:#a78bfa;font-size:1rem;"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">Hari Ini</div>
+            <div class="tl-text">Ulang tahunmu. Hari di mana aku semakin bersyukur kamu ada di hidupku.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><i class="ti ti-infinity" style="color:#34d399;font-size:1rem;"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">Ke Depannya</div>
+            <div class="tl-text">Masih banyak cerita yang akan kita tulis bersama. Aku tidak sabar melewatinya denganmu.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promises Cards Grid -->
+    <div class="section">
+      <div class="section-title">Janjiku Untukmu</div>
+      <div class="section-sub">yang aku pegang teguh</div>
+      <div class="promise-grid">
+        <div class="promise-item">
+          <div class="promise-num"><i class="ti ti-hand-stop" style="color:#3b82f6;"></i></div>
+          <div class="promise-text">Aku berjanji selalu ada di sisimu, di saat suka maupun duka.</div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-num"><i class="ti ti-message-heart" style="color:#a78bfa;"></i></div>
+          <div class="promise-text">Aku berjanji mendengarkan setiap ceritamu tanpa pernah bosan.</div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-num"><i class="ti ti-shield-heart" style="color:#34d399;"></i></div>
+          <div class="promise-text">Aku berjanji menjagamu dan membuat kamu merasa aman bersamaku.</div>
+        </div>
+        <div class="promise-item">
+          <div class="promise-num"><i class="ti ti-rocket" style="color:#fbbf24;"></i></div>
+          <div class="promise-text">Aku berjanji terus tumbuh dan berkembang bersamamu menuju versi terbaik kita.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Lovable Letter Screen -->
+    <div class="final-section">
+      <div class="final-heart"><i class="ti ti-heart"></i></div>
+      <div class="final-title">Happy Birthday Sayang ❤️</div>
+      <p class="final-msg">Terima kasih sudah hadir dan menjadi bagian terindah dalam hidupku. Semoga di usiamu yang baru ini, kamu semakin bahagia, semakin cantik, dan semakin dekat dengan semua impianmu. Aku mencintaimu hari ini, besok, dan selamanya.</p>
+      <div class="final-sig">— Selalu milikmu 💙</div>
+      
+      <!-- TOMBOL KEMBALI KE AWAL -->
+      <button class="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/30 text-blue-200 hover:text-white rounded-xl text-sm transition duration-300" onclick="restartJourney()">
+        <i class="ti ti-refresh"></i> Mulai Dari Awal
+      </button>
+
+      <div class="footer-line">Dibuat dengan <span>♥</span> khusus untuk Nurul Mutmainnah AR.</div>
+    </div>
+  </div>
+
+  <!-- MINIMALIST COLLAPSED BOTTOM MUSIC PLAYER -->
+  <div class="music-bar-fixed" id="musicBar">
+    <div class="music-pill" onclick="toggleMusicPlayback()">
+      <i class="ti ti-disc music-icon-spin" id="spinMusicIcon"></i>
+      <span class="text-xs tracking-wider uppercase font-medium mr-1" id="musicLabel">Arash Buana - I've Always Loved You 🎵</span>
+    </div>
+  </div>
+
+  <script>
+    const CORRECT = '240423';
+    const RELATIONSHIP_START = '2023-04-24'; // Jadian Date
+
+    // Sound Synthesizer via Web Audio API (for feedback tones)
+    let audioCtx = null;
+    function initSynthAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.1, volume = 0.1) {
+      try {
+        initSynthAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.warn('Audio feedback error:', e);
+      }
+    }
+
+    function playChords() {
+      const notes = [261.63, 329.63, 392.00, 523.25]; // C major chords
+      notes.forEach((freq, idx) => {
+        setTimeout(() => {
+          playTone(freq, 'triangle', 0.6, 0.12);
+        }, idx * 120);
+      });
+    }
+
+    // Star Dust Animation
+    const starsLayer = document.getElementById('starsLayer');
+    const totalStars = 100;
+    
+    for (let i = 0; i < totalStars; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.8 + 0.5;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.animationDelay = `${Math.random() * 4}s`;
+      star.style.animationDuration = `${3 + Math.random() * 4}s`;
+      starsLayer.appendChild(star);
+    }
+
+    // Parallax movement on desktop/mouse move for galaxy backgrounds
+    document.addEventListener('mousemove', (e) => {
+      const mouseX = e.clientX / window.innerWidth - 0.5;
+      const mouseY = e.clientY / window.innerHeight - 0.5;
+      
+      const neb1 = document.getElementById('neb1');
+      const neb2 = document.getElementById('neb2');
+      const sLayer = document.getElementById('starsLayer');
+
+      if(neb1) neb1.style.transform = `translate(${mouseX * 35}px, ${mouseY * 35}px)`;
+      if(neb2) neb2.style.transform = `translate(${mouseX * -35}px, ${mouseY * -35}px)`;
+      if(sLayer) sLayer.style.transform = `translate(${mouseX * 12}px, ${mouseY * 12}px)`;
+    });
+
+    // Page Navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      if(target) {
+        target.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Autoplay Background Music on user's first click action
+    function handleStart(e) {
+      initSynthAudio();
+      playTone(523.25, 'sine', 0.25, 0.12);
+      triggerCelebrationBurst(e, '✨');
+      
+      // MEMULAI MUSIK SECARA NYATA (Melewati Autoplay Block)
+      const bgMusic = document.getElementById('bgMusic');
+      if (bgMusic) {
+        bgMusic.play()
+          .then(() => {
+            updateMusicControlUI(true);
+          })
+          .catch(error => {
+            console.log("Audio playback failed or was blocked by browser", error);
+          });
+      }
+
+      showPage('page-access');
+      
+      setTimeout(() => {
+        const firstInput = document.querySelector('.code-input');
+        if (firstInput) firstInput.focus();
+      }, 500);
+    }
+
+    // Custom HTML5 Music Bar Controller
+    function toggleMusicPlayback() {
+      const bgMusic = document.getElementById('bgMusic');
+      if (!bgMusic) return;
+
+      if (bgMusic.paused) {
+        bgMusic.play();
+        updateMusicControlUI(true);
+        playTone(440, 'sine', 0.1, 0.08);
+      } else {
+        bgMusic.pause();
+        updateMusicControlUI(false);
+        playTone(330, 'sine', 0.1, 0.08);
+      }
+    }
+
+    function updateMusicControlUI(isPlaying) {
+      const icon = document.getElementById('spinMusicIcon');
+      const label = document.getElementById('musicLabel');
+      
+      if (isPlaying) {
+        if(icon) icon.classList.remove('paused');
+        if(label) label.innerText = "Arash Buana - I've Always Loved You 🎵";
+      } else {
+        if(icon) icon.classList.add('paused');
+        if(label) label.innerText = 'Musik Dijeda 🔇';
+      }
+    }
+
+    const inputs = document.querySelectorAll('.code-input');
+    const errMsg = document.getElementById('errMsg');
+
+    inputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        if (e.target.value && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+        playTone(330 + (index * 60), 'sine', 0.08, 0.08);
+        verifyPasscode();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
+    });
+
+    function verifyPasscode() {
+      let pin = '';
+      inputs.forEach(i => pin += i.value);
+      
+      if (pin.length === inputs.length) {
+        if (pin === CORRECT) {
+          inputs.forEach(i => {
+            i.classList.remove('error');
+            i.classList.add('success');
+            i.disabled = true;
+          });
+          if(errMsg) {
+            errMsg.innerText = 'Kode Benar! Membuka gerbang hati... 💙';
+            errMsg.style.color = '#22c55e';
+          }
+          playChords();
+          
+          setTimeout(() => {
+            showPage('page-love');
+            initLoveTest();
+          }, 1500);
+        } else {
+          playTone(150, 'sawtooth', 0.25, 0.1);
+          inputs.forEach(i => {
+            i.classList.add('error');
+            i.value = '';
+          });
+          if(errMsg) errMsg.innerText = 'Kode tidak cocok. Coba ingat tanggal jadian kita!';
+          inputs[0].focus();
+          
+          setTimeout(() => {
+            inputs.forEach(i => i.classList.remove('error'));
+          }, 800);
+        }
+      }
+    }
+
+    // Love Holding Mechanism
+    let holdTimer = null;
+    let holdPct = 0;
+    const heartBtn = document.getElementById('heartBtn');
+    const pctDisplay = document.getElementById('pctDisplay');
+    const pctMsg = document.getElementById('pctMsg');
+    const ringCircle = document.getElementById('ringCircle');
+    const nextBtn = document.getElementById('nextBtn');
+    const circumference = 427.3;
+
+    function initLoveTest() {
+      holdPct = 0;
+      updateLoveIndicator();
+      if(nextBtn) nextBtn.classList.add('hidden');
+      if(heartBtn) heartBtn.style.pointerEvents = 'auto';
+    }
+
+    function updateLoveIndicator() {
+      if(pctDisplay) pctDisplay.innerText = `${holdPct}%`;
+      const offset = circumference - (holdPct / 100) * circumference;
+      if(ringCircle) ringCircle.style.strokeDashoffset = offset;
+      
+      if (holdPct === 0) {
+        if(pctMsg) pctMsg.innerText = 'Tekan dan tahan tombol hati ❤️';
+      } else if (holdPct < 30) {
+        if(pctMsg) pctMsg.innerText = 'Sedikit lagi rasa sayang mulai terisi...';
+      } else if (holdPct < 60) {
+        if(pctMsg) pctMsg.innerText = 'Terus tahan, cintamu sungguh melimpah!';
+      } else if (holdPct < 90) {
+        if(pctMsg) pctMsg.innerText = 'Hampir penuh! Rasanya luar biasa hangat! 💙';
+      } else if (holdPct === 100) {
+        if(pctMsg) {
+          pctMsg.innerText = '100% Sayang! Kamu terbukti sangat mencintaiku! 🥰';
+          pctMsg.style.color = '#34d399';
+        }
+      }
+    }
+
+    function startPress(e) {
+      e.preventDefault();
+      if (holdPct >= 100) return;
+      if(heartBtn) heartBtn.classList.add('pressing');
+      playTone(200, 'sine', 0.1, 0.05);
+      
+      holdTimer = setInterval(() => {
+        if (holdPct < 100) {
+          holdPct++;
+          updateLoveIndicator();
+          if (holdPct % 5 === 0) {
+            playTone(220 + (holdPct * 3), 'sine', 0.1, 0.06);
+            spawnFloatingParticle();
+          }
+        } else {
+          clearInterval(holdTimer);
+          onLoveCompleted();
+        }
+      }, 35);
+    }
+
+    function endPress() {
+      if(heartBtn) heartBtn.classList.remove('pressing');
+      if (holdTimer) clearInterval(holdTimer);
+      
+      if (holdPct < 100) {
+        holdTimer = setInterval(() => {
+          if (holdPct > 0) {
+            holdPct = Math.max(0, holdPct - 2);
+            updateLoveIndicator();
+          } else {
+            clearInterval(holdTimer);
+          }
+        }, 30);
+      }
+    }
+
+    function spawnFloatingParticle() {
+      if(!heartBtn) return;
+      const emojis = ['💙', '❤️', '💖', '✨', '🎈'];
+      const text = emojis[Math.floor(Math.random() * emojis.length)];
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.innerText = text;
+      
+      const btnRect = heartBtn.getBoundingClientRect();
+      const startX = btnRect.left + (btnRect.width / 2) + (Math.random() * 40 - 20);
+      const startY = btnRect.top;
+      
+      p.style.left = `${startX}px`;
+      p.style.top = `${startY}px`;
+      p.style.fontSize = `${Math.random() * 1.2 + 0.8}rem`;
+      
+      const driftX = Math.random() * 60 - 30;
+      const driftY = -150 - (Math.random() * 80);
+      
+      p.animate([
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+        { transform: `translate(${driftX}px, ${driftY}px) scale(0.4)`, opacity: 0 }
+      ], {
+        duration: 1100 + Math.random() * 400,
+        easing: 'ease-out',
+        fill: 'forwards'
+      });
+      
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1600);
+    }
+
+    function onLoveCompleted() {
+      if(heartBtn) heartBtn.style.pointerEvents = 'none';
+      playChords();
+      playChords();
+      
+      const mockEvent = {
+        clientX: window.innerWidth / 2,
+        clientY: window.innerHeight / 2,
+        target: heartBtn || document.body
+      };
+      triggerCelebrationBurst(mockEvent, '💖');
+      triggerCelebrationBurst(mockEvent, '💙');
+      
+      if(nextBtn) {
+        nextBtn.classList.remove('hidden');
+        nextBtn.animate([
+          { transform: 'translateY(15px)', opacity: 0 },
+          { transform: 'translateY(0)', opacity: 1 }
+        ], { duration: 500, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      }
+    }
+
+    if(heartBtn) {
+      heartBtn.addEventListener('mousedown', startPress);
+      heartBtn.addEventListener('mouseup', endPress);
+      heartBtn.addEventListener('mouseleave', endPress);
+      heartBtn.addEventListener('touchstart', startPress);
+      heartBtn.addEventListener('touchend', endPress);
+    }
+
+    function triggerCelebrationBurst(e, emoji = '💙') {
+      const rect = e.target ? e.target.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2, width: 0, height: 0 };
+      const clickX = e.clientX || (rect.left + rect.width / 2);
+      const clickY = e.clientY || (rect.top + rect.height / 2);
+      
+      const amount = 14;
+      for (let i = 0; i < amount; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerText = emoji;
+        p.style.left = `${clickX}px`;
+        p.style.top = `${clickY}px`;
+        p.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+        
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 110 + 40;
+        const driftX = Math.cos(angle) * dist;
+        const driftY = Math.sin(angle) * dist - 100;
+        
+        p.animate([
+          { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${driftX}px, ${driftY}px) scale(0.3) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+        ], {
+          duration: 1100 + Math.random() * 400,
+          easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)',
+          fill: 'forwards'
+        });
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1600);
+      }
+    }
+
+    // Relationship Counter Calculator
+    function calculateRelationshipStats() {
+      const today = new Date();
+      const start = new Date(RELATIONSHIP_START);
+      const diffTime = Math.abs(today - start);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      let months = (today.getFullYear() - start.getFullYear()) * 12;
+      months -= start.getMonth();
+      months += today.getMonth();
+      const totalMonths = months <= 0 ? 0 : months;
+      
+      const dElem = document.getElementById('daysTogether');
+      const mElem = document.getElementById('monthsTogether');
+      if(dElem) dElem.innerText = `${diffDays}+`;
+      if(mElem) mElem.innerText = `${totalMonths}+`;
+    }
+
+    function goToMain() {
+      playTone(440, 'triangle', 0.15, 0.1);
+      calculateRelationshipStats();
+      showPage('page-main');
+      
+      const musicBar = document.getElementById('musicBar');
+      if (musicBar) musicBar.classList.add('active');
+    }
+
+    function restartJourney() {
+      playTone(300, 'sawtooth', 0.3, 0.08);
+      inputs.forEach(i => {
+        i.value = '';
+        i.disabled = false;
+        i.classList.remove('success', 'error');
+      });
+      if(errMsg) errMsg.innerText = '';
+      
+      const musicBar = document.getElementById('musicBar');
+      const bgMusic = document.getElementById('bgMusic');
+      if(musicBar) musicBar.classList.remove('active');
+      if(bgMusic) {
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
+        updateMusicControlUI(false);
+      }
+      
+      showPage('page-intro');
+    }
+  </script>
+</body>
+</html>
